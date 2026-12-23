@@ -147,22 +147,22 @@
       },
       "rules": {
         "max_error": 0.005,
-        "min_clearance": 0.2,
-        "min_connection": 0.0,
-        "min_copper_edge_clearance": 0.25,
+        "min_clearance": 0.15,
+        "min_connection": 0.15,
+        "min_copper_edge_clearance": 0.5,
         "min_groove_width": 0.0,
-        "min_hole_clearance": 0.254,
-        "min_hole_to_hole": 0.254,
+        "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.4,
         "min_microvia_diameter": 0.2,
         "min_microvia_drill": 0.1,
         "min_resolved_spokes": 1,
         "min_silk_clearance": 0.0,
         "min_text_height": 0.8,
         "min_text_thickness": 0.15,
-        "min_through_hole_diameter": 0.25,
-        "min_track_width": 0.2,
+        "min_through_hole_diameter": 0.3,
+        "min_track_width": 0.15,
         "min_via_annular_width": 0.15,
-        "min_via_diameter": 0.55,
+        "min_via_diameter": 0.6,
         "solder_mask_clearance": 0.0,
         "solder_mask_min_width": 0.0,
         "solder_mask_to_copper_clearance": 0.0,
@@ -282,7 +282,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "${REVISION}"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -551,10 +551,10 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
+        "track_width": 0.15,
         "tuning_profile": "",
-        "via_diameter": 0.55,
-        "via_drill": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
         "wire_width": 6
       },
       {
@@ -608,10 +608,10 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2,
         "schematic_color": "rgb(0, 0, 0)",
-        "track_width": 0.2,
+        "track_width": 0.5,
         "tuning_profile": "",
-        "via_diameter": 0.55,
-        "via_drill": 0.25,
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
         "wire_width": 24
       },
       {
@@ -684,10 +684,10 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 6,
         "schematic_color": "rgb(220, 142, 0)",
-        "track_width": 0.2,
+        "track_width": 0.5,
         "tuning_profile": "",
-        "via_diameter": 0.55,
-        "via_drill": 0.25,
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
         "wire_width": 24
       },
       {
@@ -703,10 +703,10 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 7,
         "schematic_color": "rgb(212, 0, 32)",
-        "track_width": 0.2,
+        "track_width": 0.5,
         "tuning_profile": "",
-        "via_diameter": 0.55,
-        "via_drill": 0.25,
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
         "wire_width": 24
       },
       {
@@ -722,10 +722,10 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 8,
         "schematic_color": "rgb(162, 155, 0)",
-        "track_width": 0.2,
+        "track_width": 0.5,
         "tuning_profile": "",
-        "via_diameter": 0.55,
-        "via_drill": 0.25,
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
         "wire_width": 24
       },
       {
@@ -745,6 +745,25 @@
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.25,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.24,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Ethernet Pair",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 20,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.2,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
         "wire_width": 6
       }
     ],
@@ -909,6 +928,26 @@
       {
         "netclass": "Power 5V",
         "pattern": "/Project Architecture/Power - Generation/F_VIN_3V3"
+      },
+      {
+        "netclass": "Ethernet Pair",
+        "pattern": "*ETH_TX_?"
+      },
+      {
+        "netclass": "Ethernet Pair",
+        "pattern": "*ETH_RX_?"
+      },
+      {
+        "netclass": "Power 5V",
+        "pattern": "VBUS"
+      },
+      {
+        "netclass": "Power 3V3",
+        "pattern": "+3V3_ETH"
+      },
+      {
+        "netclass": "Power A3V3",
+        "pattern": "+3V3_A"
       }
     ]
   },
@@ -928,6 +967,10 @@
   },
   "schematic": {
     "annotate_start_num": 0,
+    "annotation": {
+      "method": 0,
+      "sort_order": 0
+    },
     "bom_export_filename": "Manufacturing/Assembly/KDT_Hierarchical_KiBot-bom-k8.csv",
     "bom_fmt_presets": [],
     "bom_fmt_settings": {
@@ -1012,6 +1055,7 @@
       ],
       "filter_string": "",
       "group_symbols": true,
+      "include_excluded_from_bom": false,
       "name": "",
       "sort_asc": true,
       "sort_field": "Footprint"
@@ -1024,6 +1068,7 @@
       "default_line_thickness": 6.0,
       "default_text_size": 50.0,
       "field_names": [],
+      "hop_over_size_choice": 0,
       "intersheets_ref_own_page": false,
       "intersheets_ref_prefix": "",
       "intersheets_ref_short": false,
@@ -1047,6 +1092,7 @@
     "net_format_name": "KiCad",
     "page_layout_descr_file": "Templates/KDT_Template_GIT.kicad_wks",
     "plot_directory": "Schematic/",
+    "reuse_designators": true,
     "spice_current_sheet_as_root": false,
     "spice_external_command": "spice \"%I\"",
     "spice_model_current_sheet_as_root": true,
@@ -1058,10 +1104,12 @@
     "top_level_sheets": [
       {
         "filename": "IoT_Node.kicad_sch",
-        "name": "IoT_Node",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "name": "Root",
+        "uuid": "f9e05184-c88b-4a88-ae9c-ab2bdb32be7c"
       }
-    ]
+    ],
+    "used_designators": "#PWR1-7,U1-5",
+    "variants": []
   },
   "sheets": [
     [
@@ -1078,19 +1126,19 @@
     ],
     [
       "f06537ee-772d-44d3-8c50-e0ba41038c9c",
-      "Section A - Title A"
+      "MCU"
     ],
     [
       "e744f3ce-03a6-44a6-8792-1447ef232b9a",
-      "Section B - Title B"
+      "IMU"
     ],
     [
       "5fb05893-0da3-4f58-a52b-cb6d6f4cb80b",
       "Power - Sequencing"
     ],
     [
-      "6e125bd6-2f99-4e5d-b3ea-4899f4540739",
-      "Revision History"
+      "2106436d-643c-4b22-976b-9fa19741a824",
+      "Ethernet"
     ]
   ],
   "text_variables": {
@@ -1149,12 +1197,12 @@
     "SHEET_NAME_37": "......................................",
     "SHEET_NAME_38": "......................................",
     "SHEET_NAME_39": "......................................",
-    "SHEET_NAME_4": "Section A - Title A",
+    "SHEET_NAME_4": "MCU",
     "SHEET_NAME_40": "......................................",
-    "SHEET_NAME_5": "Section B - Title B",
+    "SHEET_NAME_5": "IMU",
     "SHEET_NAME_6": "Power - Sequencing",
-    "SHEET_NAME_7": "Revision History",
-    "SHEET_NAME_8": "......................................",
+    "SHEET_NAME_7": "Ethernet",
+    "SHEET_NAME_8": "Power",
     "SHEET_NAME_9": "......................................",
     "VARIANT": "DRAFT"
   },

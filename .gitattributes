@@ -1,3 +1,5 @@
+# The script runs in Linux, inside Docker
+*.sh text eol=lf
 *.csv filter=bom_csv
 *.html filter=bom_html
 *.gbr filter=gerber
