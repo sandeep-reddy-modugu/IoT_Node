@@ -1,0 +1,2 @@
+# The script runs in Linux, inside Docker
+*.sh text eol=lf

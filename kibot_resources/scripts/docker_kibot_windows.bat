@@ -3,8 +3,8 @@ REM Set variables for display and user name
 set DISPLAY=host.docker.internal:0.0
 set USER_NAME=%USERNAME%
 
-REM Set default image
-set "IMAGE=ghcr.io/inti-cmnb/kicad8_auto_full:dev"
+REM Set default image (KiCad 10)
+set "IMAGE=ghcr.io/inti-cmnb/kicad10_auto_full:dev"
 
 REM Check for optional -v flag and version number
 if /I "%~1"=="-v" (

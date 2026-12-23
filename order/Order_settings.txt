@@ -1,0 +1,40 @@
+IoT_Node - order settings for PCBWay                         2026-12-23
+
+BARE BOARD
+  File to upload        IoT_Node_gerbers.zip
+  Size                  80 x 50 mm, single pieces
+  Layers                4
+  Material              FR-4, TG 150-160
+  Thickness             1.6 mm
+  Outer / inner copper  1 oz / 1 oz
+  Min track / spacing   6/6 mil (0.15 mm)
+  Min hole              0.3 mm
+  Solder mask / print   green / white (standard price)
+  Surface finish        lead-free HASL (standard price)
+                        ENIG costs more, but is flatter: better for U3 and U4
+  Via process           tented vias
+  Layer order           L1_Top.gtl, L2_GND.g1, L3_PWR.g2, L4_Bottom.gbl
+
+NOTE TO PASTE IN THE ORDER REMARKS
+  Please use your 4-layer 1.6 mm stackup with 7628 RC46% prepreg
+  (about 0.1855 mm after lamination, DK 4.74) between L1-L2 and L3-L4,
+  and a 1.1 mm core (with copper), 1 oz inner copper.
+  The pairs ETH_TX_P/N and ETH_RX_P/N on L1 (0.20 mm wide, 0.24 mm gap)
+  are designed for 100 ohm differential on this stackup.
+  Please tell me before production if you want to use another stackup.
+  Four plated slots, 0.6 x 1.2 mm, are in the PTH drill file.
+
+ASSEMBLY (only if PCBWay also fits the parts)
+  Files                 IoT_Node_BOM.csv, IoT_Node_positions.csv,
+                        IoT_Node_assembly_drawing.pdf, IoT_Node_gerbers.zip
+  Side                  top only
+  Parts                 70 per board, 36 different
+  Through-hole          J3 (Ethernet jack). J1 is SMD with 4 plated shield slots
+  Position of J3        given at pin 1, not at the middle of the part
+  J1 and J3             their front faces are at the board edge
+  J2                    pin 7 is missing from the part on purpose
+  17 small parts have no printed label: use the assembly drawing.
+  Ask PCBWay to send the part placement picture, and compare pin 1 and the
+  LED directions with the assembly drawing before you approve it.
+
+Impedance testing is an extra-cost option. It is not needed for this prototype.
